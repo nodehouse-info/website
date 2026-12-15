@@ -156,8 +156,9 @@
           <div class="cs"><label for="c-s">Aantal mensen dat dit doet <output id="o-c-s"></output></label><input type="range" id="c-s" min="1" max="15" value="2"></div>
           <div class="cs"><label for="c-c">Wat een uur werk kost <output id="o-c-c"></output></label><input type="range" id="c-c" min="25" max="150" step="5" value="55" data-pre="€ "></div>
           <div class="cs"><label for="c-p">Deel dat automatisch kan <output id="o-c-p"></output></label><input type="range" id="c-p" min="30" max="90" step="5" value="70" data-suf="%"></div>
+          <a class="calc-live" href="#calc-res" aria-label="Naar het volledige resultaat"><span class="calc-live-l"><small>Terug te winnen per jaar</small><b><span id="l-save">0</span> u</b></span><span class="calc-live-eur" id="l-eur">€ 0</span></a>
         </form>
-        <div class="res reveal" aria-live="polite">
+        <div class="res reveal" id="calc-res" aria-live="polite">
           <div class="lbl">Uren per jaar aan dit werk</div>
           <div class="huge" id="r-hours">0</div>
           <div class="lbl" style="margin-top:22px">Daarvan terug te winnen</div>
@@ -244,7 +245,7 @@
       $$('#calc input[type=range]').forEach(i=>{const v=(i.value-i.min)/(i.max-i.min)*100;i.style.setProperty('--v',v+'%');$('#o-'+i.id).textContent=(i.dataset.pre||'')+i.value+(i.dataset.suf||'')});
       const n=g('c-n'),m=g('c-m'),c=g('c-c'),pc=g('c-p'),staff=g('c-s');
       const hYear=n*m/60*47*staff, eur=hYear*c, save=hYear*pc/100;
-      animate('r-hours',hYear);animate('r-save',save);animate('r-eur',save*c,'€ ');animate('r-days',save/8);animate('r-weeks',save/38);animate('r-five',save*c*5,'€ ');
+      animate('r-hours',hYear);animate('r-save',save);animate('r-eur',save*c,'€ ');animate('r-days',save/8);animate('r-weeks',save/38);animate('r-five',save*c*5,'€ ');animate('l-save',save);animate('l-eur',save*c,'€ ');
     };
     cform.addEventListener('input',upd);upd();
   }
