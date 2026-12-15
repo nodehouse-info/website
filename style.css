@@ -263,7 +263,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px;color:var(--dim);fon
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:20px;overflow:hidden;margin-top:64px}
 .card{background:var(--black);padding:32px 30px}
 .card h3{font:600 21px var(--display);margin-bottom:10px;letter-spacing:-.01em}
-.card p{color:var(--grey);font-size:15.5px}
+.card p{color:var(--grey);font-size:17px;line-height:1.6}
 .card .ex{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-size:14px;color:#cfcfcf}
 .card .ex b{color:var(--ai);font-weight:500}
 .compare{width:100%;border-collapse:collapse;margin-top:56px;font-size:15.5px}
@@ -443,14 +443,6 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px;color:var(--dim);fon
 @media (max-width:960px){.morph .cap{grid-template-columns:1fr}.mstat{display:none}.morph .steps{height:168px!important}.morph .step p{font-size:14.5px}.morph{height:520vh}}
 @media (max-width:560px){.morph-stick{padding-top:84px}}
 
-
-/* custom cursor */
-@media (pointer:fine){
-html,body{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M12 8 L4 16 L12 24 M20 8 L28 16 L20 24' fill='none' stroke='black' stroke-width='6.5' stroke-linecap='round' stroke-linejoin='round' stroke-opacity='.55'/%3E%3Cpath d='M12 8 L4 16 L12 24 M20 8 L28 16 L20 24' fill='none' stroke='white' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") 4 16,auto}
-a,button,summary,label,input[type=range],input[type=checkbox],select,.btn,[role=button]{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M10 9 L3 16 L10 23 M22 9 L29 16 L22 23 M18 7 L14 25' fill='none' stroke='black' stroke-width='6.5' stroke-linecap='round' stroke-linejoin='round' stroke-opacity='.55'/%3E%3Cpath d='M10 9 L3 16 L10 23 M22 9 L29 16 L22 23 M18 7 L14 25' fill='none' stroke='white' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") 4 16,pointer}
-input[type=text],input[type=email],input[type=tel],input:not([type]),textarea{cursor:text}
-}
-
 /* clean dashboard */
 .win .k{padding:14px 16px}
 .kpis{display:grid;grid-template-columns:repeat(4,1fr);height:100%;align-items:center;margin:-14px -16px;padding:0 6px}
@@ -524,3 +516,24 @@ input[type=text],input[type=email],input[type=tel],input:not([type]),textarea{cu
 .res .note{margin-top:22px;font-size:12.5px;color:var(--dim)}
 .res .btn{margin-top:22px}
 @media (max-width:960px){.calc{grid-template-columns:1fr}.res .grid3{grid-template-columns:1fr 1fr}}
+
+/* footer: twee compacte kolommen */
+.foot-info{display:flex;gap:16px 48px;flex-wrap:wrap}
+/* koppelen en automatiseren */
+.flows .card h3 i{color:var(--ai);font-style:normal}
+.tools{margin-top:56px}
+.tools-title{font:500 13px "Geist Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--grey);margin-bottom:22px}
+.tools .tools-note{margin-top:22px;font-size:16px;line-height:1.6;color:var(--grey);max-width:72ch}
+.tools .tools-disc{margin-top:8px;font-size:14px;color:#8a8a8a;max-width:72ch}
+.logoband{margin:8px calc(50% - 50vw) 0;padding:40px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:44px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.lb-row{overflow:hidden}
+.lb-run{list-style:none;margin:0;padding:0;display:flex;align-items:center;width:max-content;animation:lbslide 90s linear infinite}
+.lb-row.rev .lb-run{animation-direction:reverse;animation-duration:100s}
+.logoband:hover .lb-run{animation-play-state:paused}
+.lb-run li{flex:none;display:flex;align-items:center;margin-right:88px;opacity:.9;transition:opacity .25s,transform .25s}
+.lb-run li:hover{opacity:1;transform:scale(1.06)}
+.lb-run li.ic svg{height:64px;width:auto}
+.lb-run li.wm svg{height:46px;width:auto}
+@keyframes lbslide{to{transform:translateX(-50%)}}
+@media (max-width:560px){.logoband{padding:28px 0;gap:30px}.lb-run li{margin-right:56px}.lb-run li.ic svg{height:44px}.lb-run li.wm svg{height:30px}}
+@media (prefers-reduced-motion:reduce){.lb-run{animation:none;flex-wrap:wrap;width:auto;row-gap:28px;padding:0 24px}.lb-run li[aria-hidden]{display:none}.logoband{-webkit-mask-image:none;mask-image:none}}
